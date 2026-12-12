@@ -161,7 +161,9 @@ export class NToNMultiSelect implements ComponentFramework.ReactControl<IInputs,
                 const todo = missing(this.carried, linked);
                 const hadCarried = this.carried.length > 0;
                 this.carried = [];
-                for (const rowId of todo) await this.link(rowId, true);
+                for (const rowId of todo) {
+                    if (await this.link(rowId, true)) this.selected = [...this.selected, rowId];
+                }
                 // The pending list has been used: clear it from the column, as the support plugin's result would.
                 if (hadCarried && (this.context.parameters.value.raw ?? "").startsWith("NTONDATA:")) {
                     this.output = null;
