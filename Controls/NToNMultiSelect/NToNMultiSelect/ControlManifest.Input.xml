@@ -1,49 +1,40 @@
-<?xml version="1.0" encoding="utf-109" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="ItAintBoring.PCFControls" constructor="NToNMultiSelect" version="0.0.109" display-name-key="NToNMultiSelect" description-key="NToNMultiSelect description" control-type="standard">
-    <!-- property node identifies a specific, configurable piece of data that the control expects from CDS -->
-    <property name="value" display-name-key="Value" description-key="Value" of-type="SingleLine.Text" usage="bound" required="true" />
-    <property name="linkedEntityName" display-name-key="Linked Entity Name" description-key="Linked Entity Name" of-type="SingleLine.Text" usage="input" required="false" />
-    <property name="nameAttribute" display-name-key="Linked Entity Name Attribute" description-key="Linked Entity Name Attribute" of-type="SingleLine.Text" usage="input" required="false" />
-    <property name="idAttribute" display-name-key="Linked Entity ID Attribute" description-key="Linked Entity ID Attribute" of-type="SingleLine.Text" usage="input" required="false" />
-    <property name="relationshipName" display-name-key="Relationship Name" description-key="Relationship Name" of-type="SingleLine.Text" usage="input" required="false" />
-    <property name="relationshipEntity" display-name-key="Relationship Entity" description-key="Relationship Entity" of-type="SingleLine.Text" usage="input" required="false" />
-    <property name="linkedEntityFetchXmlResource" display-name-key="FetchXml Web Resource" description-key="Optional FetchXml web resource to select linked entity records" of-type="SingleLine.Text" usage="input" required="false" />
-    
-    <feature-usage>
-       <uses-feature name="WebAPI" required="true" />
-    </feature-usage> 
-    <!-- 
-      Property node's of-type attribute can be of-type-group attribute. 
-      Example:
-      <type-group name="numbers">
-        <type>Whole.None</type>
-        <type>Currency</type>
-        <type>FP</type>
-        <type>Decimal</type>
-      </type-group>
-      <property name="sampleProperty" display-name-key="Property_Display_Key" description-key="Property_Desc_Key" of-type-group="numbers" usage="bound" required="true" />
-    -->
+  <!-- Same namespace, constructor and property names as 0.0.109, so forms using it upgrade in place. -->
+  <control namespace="ItAintBoring.PCFControls" constructor="NToNMultiSelect" version="1.0.0"
+           display-name-key="Control_Name" description-key="Control_Desc"
+           control-type="virtual">
+
+    <!-- Any text column. On a new row it carries the choices until the row is saved, as before. -->
+    <property name="value" display-name-key="Value_Name" description-key="Value_Desc"
+              of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="linkedEntityName" display-name-key="Linked_Name" description-key="Linked_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="nameAttribute" display-name-key="NameAttr_Name" description-key="NameAttr_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="idAttribute" display-name-key="IdAttr_Name" description-key="IdAttr_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="relationshipName" display-name-key="RelName_Name" description-key="RelName_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="relationshipEntity" display-name-key="RelEntity_Name" description-key="RelEntity_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="linkedEntityFetchXmlResource" display-name-key="FetchXml_Name" description-key="FetchXml_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+
+    <!-- New in 1.0.0 -->
+    <property name="placeholder" display-name-key="Placeholder_Name" description-key="Placeholder_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+
     <resources>
-      <code path="index.ts" order="1"/>
-	  <css path="css/select2.min.css" order="2" />
-	  <css path="css/pcfsupport.css" order="3" />
-      <!-- UNCOMMENT TO ADD MORE RESOURCES
-      <css path="css/NToNMultiSelect.css" order="109" />
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
       <resx path="strings/NToNMultiSelect.1033.resx" version="1.0.0" />
-      -->
     </resources>
-    <!-- UNCOMMENT TO ENABLE THE SPECIFIED API
+
     <feature-usage>
-      <uses-feature name="Device.captureAudio" required="true" />
-      <uses-feature name="Device.captureImage" required="true" />
-      <uses-feature name="Device.captureVideo" required="true" />
-      <uses-feature name="Device.getBarcodeValue" required="true" />
-      <uses-feature name="Device.getCurrentPosition" required="true" />
-      <uses-feature name="Device.pickFile" required="true" />
-      <uses-feature name="Utility" required="true" />
       <uses-feature name="WebAPI" required="true" />
+      <uses-feature name="Utility" required="true" />
     </feature-usage>
-    -->
   </control>
 </manifest>

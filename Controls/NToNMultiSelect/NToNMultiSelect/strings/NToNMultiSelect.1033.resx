@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Control_Name" xml:space="preserve"><value>N:N Multi Select</value></data>
+  <data name="Control_Desc" xml:space="preserve"><value>Pick the rows linked to this one through a many-to-many relationship: search as you type, see the choices as tags. Revamp of the N:N Multi Select control by Alex Shlega.</value></data>
+
+  <data name="Value_Name" xml:space="preserve"><value>Text column</value></data>
+  <data name="Value_Desc" xml:space="preserve"><value>Any single line of text column on this table. On a new row it holds the choices until the row is saved.</value></data>
+  <data name="Linked_Name" xml:space="preserve"><value>Linked table</value></data>
+  <data name="Linked_Desc" xml:space="preserve"><value>Logical name of the table on the other side of the relationship, e.g. contact.</value></data>
+  <data name="NameAttr_Name" xml:space="preserve"><value>Linked table name column</value></data>
+  <data name="NameAttr_Desc" xml:space="preserve"><value>Logical name of the column shown for each row, e.g. fullname.</value></data>
+  <data name="IdAttr_Name" xml:space="preserve"><value>Linked table ID column</value></data>
+  <data name="IdAttr_Desc" xml:space="preserve"><value>Logical name of the linked table's primary key, e.g. contactid.</value></data>
+  <data name="RelName_Name" xml:space="preserve"><value>Relationship name</value></data>
+  <data name="RelName_Desc" xml:space="preserve"><value>Schema name of the many-to-many relationship.</value></data>
+  <data name="RelEntity_Name" xml:space="preserve"><value>Relationship table</value></data>
+  <data name="RelEntity_Desc" xml:space="preserve"><value>Logical name of the relationship's intersect table (often the same as the relationship name).</value></data>
+  <data name="FetchXml_Name" xml:space="preserve"><value>FetchXML web resource</value></data>
+  <data name="FetchXml_Desc" xml:space="preserve"><value>Optional. Path of a web resource with FetchXML that picks which linked rows can be chosen, e.g. /WebResources/new_activecontacts.xml.</value></data>
+  <data name="Placeholder_Name" xml:space="preserve"><value>Placeholder</value></data>
+  <data name="Placeholder_Desc" xml:space="preserve"><value>Text in the empty search box. Leave empty for "Search to add...".</value></data>
+
+  <data name="Placeholder" xml:space="preserve"><value>Search to add...</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading...</value></data>
+  <data name="No_Match" xml:space="preserve"><value>No matching rows</value></data>
+  <data name="Selected" xml:space="preserve"><value>Linked rows</value></data>
+  <data name="None_Selected" xml:space="preserve"><value>None linked</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Unknown_Row" xml:space="preserve"><value>(row not in the list)</value></data>
+  <data name="Unsaved_Hint" xml:space="preserve"><value>These are linked when the row is saved.</value></data>
+  <data name="Truncated" xml:space="preserve"><value>Only the first 5000 rows can be picked. Use a FetchXML web resource to narrow the list.</value></data>
+  <data name="Model_Driven_Only" xml:space="preserve"><value>This control works on model-driven forms only.</value></data>
+  <data name="Missing_Settings" xml:space="preserve"><value>Set the linked table, its name and ID columns, the relationship name and the relationship table in the control's properties.</value></data>
+  <data name="Load_Error" xml:space="preserve"><value>Couldn't load the rows:</value></data>
+  <data name="Link_Error" xml:space="preserve"><value>Couldn't link the row:</value></data>
+  <data name="Unlink_Error" xml:space="preserve"><value>Couldn't unlink the row:</value></data>
+</root>
