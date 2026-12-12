@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Control_Name" xml:space="preserve"><value>IFrame</value></data>
+  <data name="Control_Desc" xml:space="preserve"><value>Shows a web page on the form. The address can include values from the row, such as {id} or {name}. Revamp of the IFrame control by Alex Shlega.</value></data>
+
+  <data name="Value_Name" xml:space="preserve"><value>Anchor column</value></data>
+  <data name="Value_Desc" xml:space="preserve"><value>The column the control is placed on. Use its value in the address as {value}. The control never changes it.</value></data>
+  <data name="Src_Name" xml:space="preserve"><value>Address (URL)</value></data>
+  <data name="Src_Desc" xml:space="preserve"><value>https:// address, or /WebResources/... on this site. Tokens: {id}, {entity}, {value}, {orgurl}, {lcid}, {userid}, or any column of the row, e.g. {name} or {parentaccountid}.</value></data>
+  <data name="Height_Name" xml:space="preserve"><value>Height</value></data>
+  <data name="Height_Desc" xml:space="preserve"><value>Height of the page, e.g. 400 (pixels), 400px or 60vh.</value></data>
+  <data name="Toolbar_Name" xml:space="preserve"><value>Show toolbar</value></data>
+  <data name="Toolbar_Desc" xml:space="preserve"><value>Yes: shows loading progress, Reload, and Open in new tab (for sites that don't allow being shown inside other pages).</value></data>
+  <data name="Option_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Option_No" xml:space="preserve"><value>No</value></data>
+
+  <data name="Loading" xml:space="preserve"><value>Loading page...</value></data>
+  <data name="Reload" xml:space="preserve"><value>Reload</value></data>
+  <data name="Open_New_Tab" xml:space="preserve"><value>Open in new tab</value></data>
+  <data name="Open_Hint" xml:space="preserve"><value>If the page stays blank, the site may not allow being shown inside other pages. Open it in a new tab instead.</value></data>
+  <data name="Slow_Hint" xml:space="preserve"><value>Still loading. If it stays blank, use Open in new tab.</value></data>
+  <data name="No_Src" xml:space="preserve"><value>No address is set for this control.</value></data>
+  <data name="Save_First" xml:space="preserve"><value>Save the row to show this page.</value></data>
+  <data name="Bad_Url" xml:space="preserve"><value>The address must start with https:// (or / for a page on this site).</value></data>
+  <data name="Unknown_Columns" xml:space="preserve"><value>The address uses columns this table doesn't have: {0}.</value></data>
+  <data name="Read_Error" xml:space="preserve"><value>Couldn't read the row's values for the address.</value></data>
+</root>
