@@ -1,230 +1,203 @@
-import {IInputs, IOutputs} from "./generated/ManifestTypes";
+import * as React from "react";
+import { webLightTheme } from "@fluentui/react-components";
+import { IInputs, IOutputs } from "./generated/ManifestTypes";
+import { DownloadView } from "./DownloadView";
+import { asText, columnNames, errorText, fill, needsSavedRow, normaliseId, pickColumn, safeUrl, tokenNames } from "./tokens";
+import { chooseFileName, failureText, httpMethod, isYes } from "./download";
 
-declare var Xrm: any;
-export class ITAFileDownloadButton implements ComponentFramework.StandardControl<IInputs, IOutputs> {
+type Ctx = ComponentFramework.Context<IInputs>;
 
-	// Div element created as part of this control's main container
-	private button: HTMLButtonElement;
-	private _buttonTitle: string;
-	private _downloadUrlP1: string;
-	private _downloadUrlP2: string;
-	private _downloadUrlP3: string;
-	private _downloadUrl: string;
-	private _httpMethodName: string;
-	private _fileNameTemplate: string;
-	private _openInNewTab: string;
-	private _getFile : any;
-	private _notifyOutputChanged: () => void;
+const TIMEOUT_MS = 120000;
+const isSaved = (id: string) => !!id && !/^0{8}-/.test(id);
 
-	/**
-	 * Empty constructor.
-	 */
-	constructor()
-	{
+/** The form's table and row id. Not in the public typings, but present on model-driven forms. */
+function formRow(context: Ctx): { table: string; id: string } {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const c = context as any;
+    const info = c.mode?.contextInfo ?? {};
+    const page = c.page ?? {};
+    return { table: info.entityTypeName || page.entityTypeName || "", id: normaliseId(info.entityId || page.entityId) };
+}
 
-	}
+export class ITAFileDownloadButton implements ComponentFramework.ReactControl<IInputs, IOutputs> {
+    private context: Ctx;
+    private titleColumns: Record<string, string> = {};
+    private titleFor = "";
+    private busy = false;
+    private error?: string;
+    private done?: string;
+    private abort?: AbortController;
+    private cancelled = false;
 
-	/**
-	 * Used to initialize the control instance. Controls can kick off remote server calls and other initialization actions here.
-	 * Data-set values are not initialized here, use updateView.
-	 * @param context The entire property bag available to control via Context Object; It contains values as set up by the customizer mapped to property names defined in the manifest, as well as utility functions.
-	 * @param notifyOutputChanged A callback method to alert the framework that the control has new outputs ready to be retrieved asynchronously.
-	 * @param state A piece of data that persists in one session for a single user. Can be set at any point in a controls life cycle by calling 'setControlState' in the Mode interface.
-	 * @param container If a control is marked control-type='standard', it will receive an empty div element within which it can render its content.
-	 */
-	public init(context: ComponentFramework.Context<IInputs>, notifyOutputChanged: () => void, state: ComponentFramework.Dictionary, container:HTMLDivElement)
-	{
-		// Add control initialization code
+    public init(context: Ctx): void {
+        this.context = context;
+    }
 
-		if(context.parameters.OpenInNewTab.raw != null){
-			this._openInNewTab = context.parameters.OpenInNewTab.raw.toUpperCase();
-		}
-		else this._openInNewTab = "FALSE";
+    public updateView(context: Ctx): React.ReactElement {
+        this.context = context;
+        const p = context.parameters;
+        const s = (k: string) => context.resources.getString(k);
+        const row = formRow(context);
+        const value = asText(p.value.raw);
 
-		if(context.parameters.ButtonTitle.raw != null){
-			this._buttonTitle = context.parameters.ButtonTitle.raw;
-		}
-		else this._buttonTitle = "";
+        // The title may use columns too (as in 0.0.x); read them when the row or anchor value changes.
+        const titleTemplate = p.ButtonTitle.raw ?? "";
+        const titleCols = columnNames(tokenNames(titleTemplate));
+        const wanted = `${row.id}|${value}`;
+        if (titleCols.length && isSaved(row.id) && wanted !== this.titleFor) {
+            this.titleFor = wanted;
+            void this.readColumns(row, titleCols).then((v) => {
+                if (v) this.titleColumns = v;
+                this.render();
+            });
+        }
 
-		if(context.parameters.FileNameTemplate.raw != null){
-			this._fileNameTemplate = context.parameters.FileNameTemplate.raw;
-			
-		}
-		else this._fileNameTemplate = "";
+        const allNames = tokenNames(this.urlTemplate() + " " + (p.FileNameTemplate.raw ?? ""));
+        const unsaved = needsSavedRow(allNames) && !isSaved(row.id);
+        const title = fill(titleTemplate, { ...this.titleColumns, ...this.builtIns(row, value) }, false).trim() || s("Default_Title");
 
-		if(context.parameters.DownloadUrlP1.raw != null){
-			this._downloadUrlP1 = context.parameters.DownloadUrlP1.raw;
-		}
-		else this._downloadUrlP1 = "";
+        return React.createElement(DownloadView, {
+            title,
+            busy: this.busy,
+            disabled: unsaved || !this.urlTemplate().trim(),
+            hint: unsaved ? s("Save_First") : !this.urlTemplate().trim() ? s("No_Url") : undefined,
+            error: this.error,
+            done: this.done,
+            primary: p.appearance?.raw !== "secondary",
+            theme: context.fluentDesignLanguage?.tokenTheme ?? webLightTheme,
+            getString: s,
+            onClick: () => void this.download(),
+            onCancel: () => {
+                this.cancelled = true;
+                this.abort?.abort();
+            },
+        });
+    }
 
-		if(context.parameters.DownloadUrlP2.raw != null){
-			this._downloadUrlP2 = context.parameters.DownloadUrlP2.raw;
-		}
-		else this._downloadUrlP2 = "";
+    public getOutputs(): IOutputs {
+        return {};
+    }
 
-		if(context.parameters.DownloadUrlP3.raw != null){
-			this._downloadUrlP3 = context.parameters.DownloadUrlP3.raw;
-		}
-		else this._downloadUrlP3 = "";
+    public destroy(): void {
+        this.abort?.abort();
+    }
 
-		this._downloadUrl = this._downloadUrlP1 + this._downloadUrlP2 + this._downloadUrlP3;
+    private render(): void {
+        this.context.factory.requestRender();
+    }
 
-		if(context.parameters.HttpMethodName.raw != null){
-			this._httpMethodName = context.parameters.HttpMethodName.raw;
-		}
-		else this._httpMethodName = "GET";
+    private urlTemplate(): string {
+        const p = this.context.parameters;
+        return (p.DownloadUrlP1.raw ?? "") + (p.DownloadUrlP2.raw ?? "") + (p.DownloadUrlP3.raw ?? "");
+    }
 
-		this.button = <HTMLButtonElement>document.createElement("button");
-		this.button.classList.add("btn");
-		this.button.classList.add("btn-success");
-		this.button.innerText = this.replaceParameters(this._buttonTitle);
+    private builtIns(row: { table: string; id: string }, value: string): Record<string, string> {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const page = (this.context as any).page as { getClientUrl?: () => string } | undefined;
+        const us = this.context.userSettings;
+        return {
+            id: isSaved(row.id) ? row.id : "",
+            entity: row.table,
+            value,
+            orgurl: (page?.getClientUrl?.() ?? window.location.origin).replace(/\/$/, ""),
+            lcid: String(us?.languageId ?? ""),
+            userid: normaliseId(us?.userId),
+        };
+    }
 
-		this._getFile = this.getFile.bind(this);
+    /** Reads the row's saved values for the given columns. Sets the error and returns null if that fails. */
+    private async readColumns(row: { table: string; id: string }, cols: string[]): Promise<Record<string, string> | null> {
+        if (!cols.length) return {};
+        try {
+            const r = (await this.context.webAPI.retrieveRecord(row.table, row.id)) as Record<string, unknown>;
+            const values: Record<string, string> = {};
+            const missing: string[] = [];
+            for (const c of cols) {
+                const v = pickColumn(r, c);
+                if (v === undefined) missing.push(c);
+                else values[c] = v;
+            }
+            if (missing.length) {
+                this.error = this.context.resources.getString("Unknown_Columns").replace("{0}", missing.join(", "));
+                return null;
+            }
+            return values;
+        } catch (e) {
+            this.error = `${this.context.resources.getString("Read_Error")} ${errorText(e)}`;
+            return null;
+        }
+    }
 
-		this.button.onclick = this._getFile;
-        container.appendChild(this.button);
+    private async download(): Promise<void> {
+        if (this.busy) return;
+        const p = this.context.parameters;
+        const s = (k: string) => this.context.resources.getString(k);
+        const row = formRow(this.context);
+        this.busy = true;
+        this.error = undefined;
+        this.done = undefined;
+        this.render();
 
-		this._notifyOutputChanged = notifyOutputChanged;
-	}
+        const abort = new AbortController();
+        this.abort = abort;
+        this.cancelled = false;
+        const timer = window.setTimeout(() => abort.abort(), TIMEOUT_MS);
+        try {
+            const nameTemplate = p.FileNameTemplate.raw ?? "";
+            const urlTemplate = this.urlTemplate();
+            // Read the row at click time, so the newest saved values are used.
+            const cols = await this.readColumns(row, columnNames(tokenNames(urlTemplate + " " + nameTemplate)));
+            if (!cols) return;
+            const values = { ...cols, ...this.builtIns(row, asText(p.value.raw)) };
+            const url = safeUrl(fill(urlTemplate, values, true));
+            if (!url) {
+                this.error = s("Bad_Url");
+                return;
+            }
+            const method = httpMethod(p.HttpMethodName.raw);
+            const hasBody = method !== "GET";
+            const res = await fetch(url, {
+                method,
+                signal: abort.signal,
+                headers: hasBody ? { "Content-Type": "application/json" } : undefined,
+                // Same body as 0.0.x, so existing flows and functions keep working.
+                body: hasBody ? JSON.stringify({ recordId: row.id }) : undefined,
+            });
+            if (!res.ok) {
+                const body = await res.text().catch(() => "");
+                this.error = `${s("Download_Error")} ${failureText(res.status, res.statusText, body)}`;
+                return;
+            }
+            const blob = await res.blob();
+            const name = chooseFileName(fill(nameTemplate, values, false), res.headers.get("Content-Disposition"));
+            this.save(blob, name, isYes(p.OpenInNewTab.raw));
+            this.done = s("Done").replace("{0}", name);
+        } catch (e) {
+            if (abort.signal.aborted) this.error = this.cancelled ? s("Cancelled") : s("Timeout");
+            else this.error = `${s("Download_Error")} ${errorText(e)} ${s("Cors_Hint")}`;
+        } finally {
+            window.clearTimeout(timer);
+            if (this.abort === abort) this.abort = undefined;
+            this.busy = false;
+            this.render();
+        }
+    }
 
-	public getAttributeValue(paramName: string)
-	{
-		var result = "";
-		if(Xrm != null){
-			var attrib = Xrm.Page.getAttribute(paramName);
-			if(attrib != null) result = attrib.getValue();//won't work for lookups and, maybe, some other attribute types 
-		}
-		return result;
-	}
-
-	//supported parameter name
-	//id - current record id
-	//entity attribute names ("ita_name" for example)
-	public replaceSingleParameter(value: string, paramName: string)
-	{
-		var re = new RegExp(paramName, "g");
-		var result = value;
-		if(paramName == "id"){
-			
-			result =  result.replace(re, this.getUrlParameter("id"));
-		}
-		else {
-			result =  result.replace(re, this.getAttributeValue(paramName.replace('#', '').replace('#','')));//remove surrounding # characters
-		}
-		return result;
-	}
-
-
-	public replaceParameters(value: string)
-	{
-		var result = value;
-		var paramArray = value.match(/#[^#].+?#/gi);
-		if(paramArray != null) paramArray.forEach(parameter => result = this.replaceSingleParameter(result, parameter) );
-		return result;
-	}
-
-	public downloadFile(blob: any) {
-		var _fileName = this.replaceParameters(this._fileNameTemplate);
-
-		if(this._openInNewTab === "FALSE"){
-			if (navigator.msSaveBlob) { // IE 10+
-				navigator.msSaveBlob(blob, _fileName);
-			} else {
-				var link = document.createElement("a");
-				if (link.download !== undefined) { 
-					var url = URL.createObjectURL(blob);
-					link.setAttribute("href", url);
-					link.setAttribute("download", _fileName);
-					link.style.visibility = 'hidden';
-					document.body.appendChild(link);
-					link.click();
-					document.body.removeChild(link);
-				}
-			}
-		}
-		else{
-			if (window.navigator.msSaveOrOpenBlob) {
-				window.navigator.msSaveOrOpenBlob(blob, _fileName); //IE is the worst!!!
-		    }
-		    else {
-				var fileURL = URL.createObjectURL(blob);
-				var link: HTMLAnchorElement = document.createElement('a');
-				link.href = fileURL;
-				link.target = '_blank';
-				document.body.appendChild(link);
-				link.click();
-				document.body.removeChild(link);
-		    }
-		}
-	}
-
-	public getFile() {
-		var recordId: string = this.getUrlParameter("id");
-
-		var data = {
-			recordId: recordId
-		};
-
-		var url = this.replaceParameters(this._downloadUrl);
-		fetch(url, {
-			method: this._httpMethodName,
-			headers: {
-				'Content-Type': 'application/json'
-			},
-			body: (this._httpMethodName == "POST" ? JSON.stringify(data) : null) 
-			}).then(response => {
-				response.blob().then(blob => {
-					this.downloadFile(blob);
-				})
-			}).then(data => console.log(data));
-	}
-
-
-	public getUrlParameter(sParam : string) {
-		var sPageURL = "id=0";
-		try{
-			sPageURL = window.top.location.search.substring(1);
-		}
-		catch
-		{
-		}
-		var sURLVariables = sPageURL.split('&'),
-			sParameterName,
-			i;
-	
-		for (i = 0; i < sURLVariables.length; i++) {
-			sParameterName = sURLVariables[i].split('=');
-			if (sParameterName[0] === sParam) {
-				return sParameterName[1] === undefined ? "" : decodeURIComponent(sParameterName[1]);
-			}
-		}
-		return "";
-	};
-
-	/**
-	 * Called when any value in the property bag has changed. This includes field values, data-sets, global values such as container height and width, offline status, control metadata values such as label, visible, etc.
-	 * @param context The entire property bag available to control via Context Object; It contains values as set up by the customizer mapped to names defined in the manifest, as well as utility functions
-	 */
-	public updateView(context: ComponentFramework.Context<IInputs>): void
-	{
-		// Add code to update control view
-	}
-
-	/** 
-	 * It is called by the framework prior to a control receiving new data. 
-	 * @returns an object based on nomenclature defined in manifest, expecting object[s] for property marked as “bound” or “output”
-	 */
-	public getOutputs(): IOutputs
-	{
-		return {};
-	}
-
-	/** 
-	 * Called when the control is to be removed from the DOM tree. Controls should use this call for cleanup.
-	 * i.e. cancelling any pending remote calls, removing listeners, etc.
-	 */
-	public destroy(): void
-	{
-		// Add code to cleanup control if necessary
-	}
+    private save(blob: Blob, name: string, newTab: boolean): void {
+        const href = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = href;
+        if (newTab) {
+            a.target = "_blank";
+            a.rel = "noopener";
+        } else {
+            a.download = name;
+        }
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        // Give the browser time to start the download or open the tab before the address is released.
+        window.setTimeout(() => URL.revokeObjectURL(href), 60000);
+    }
 }

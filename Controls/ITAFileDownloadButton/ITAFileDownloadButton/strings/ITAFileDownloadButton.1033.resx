@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Control_Name" xml:space="preserve"><value>File Download Button</value></data>
+  <data name="Control_Desc" xml:space="preserve"><value>A button that downloads a file (for example a PDF from a flow or Azure Function) from an address built from the row. Revamp of the File Download Button by Alex Shlega.</value></data>
+
+  <data name="Value_Name" xml:space="preserve"><value>Anchor column</value></data>
+  <data name="Value_Desc" xml:space="preserve"><value>The column the button is placed on. Use its value as {value}. The control never changes it.</value></data>
+  <data name="Title_Name" xml:space="preserve"><value>Button title</value></data>
+  <data name="Title_Desc" xml:space="preserve"><value>Text on the button. Can use tokens, e.g. Download #name#.</value></data>
+  <data name="Url1_Name" xml:space="preserve"><value>Download URL part 1</value></data>
+  <data name="Url1_Desc" xml:space="preserve"><value>The file's address (parts 1 to 3 are joined, for long addresses). Tokens: {id} or #id#, {entity}, {value}, {orgurl}, {lcid}, {userid}, or any column of the row, e.g. {name}.</value></data>
+  <data name="Url2_Name" xml:space="preserve"><value>Download URL part 2</value></data>
+  <data name="Url3_Name" xml:space="preserve"><value>Download URL part 3</value></data>
+  <data name="Url23_Desc" xml:space="preserve"><value>Added to the end of the address, for addresses longer than one setting allows.</value></data>
+  <data name="Method_Name" xml:space="preserve"><value>HTTP method</value></data>
+  <data name="Method_Desc" xml:space="preserve"><value>GET or POST. POST sends {"recordId": "..."} as the body, as before.</value></data>
+  <data name="FileName_Name" xml:space="preserve"><value>File name</value></data>
+  <data name="FileName_Desc" xml:space="preserve"><value>Name to save the file as, e.g. Quote #name#.pdf. Leave empty to use the name the server sends.</value></data>
+  <data name="NewTab_Name" xml:space="preserve"><value>Open in new tab</value></data>
+  <data name="NewTab_Desc" xml:space="preserve"><value>TRUE: open the file in a new tab instead of saving it.</value></data>
+  <data name="Appearance_Name" xml:space="preserve"><value>Button style</value></data>
+  <data name="Appearance_Desc" xml:space="preserve"><value>Primary (filled) or secondary (outlined).</value></data>
+  <data name="Option_Primary" xml:space="preserve"><value>Primary</value></data>
+  <data name="Option_Secondary" xml:space="preserve"><value>Secondary</value></data>
+
+  <data name="Default_Title" xml:space="preserve"><value>Download</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Downloading...</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Download cancelled.</value></data>
+  <data name="Timeout" xml:space="preserve"><value>The download took more than 2 minutes and was stopped.</value></data>
+  <data name="Done" xml:space="preserve"><value>Downloaded {0}</value></data>
+  <data name="Save_First" xml:space="preserve"><value>Save the row first.</value></data>
+  <data name="No_Url" xml:space="preserve"><value>No download address is set.</value></data>
+  <data name="Bad_Url" xml:space="preserve"><value>The download address must start with https:// (or / for this site).</value></data>
+  <data name="Unknown_Columns" xml:space="preserve"><value>The settings use columns this table doesn't have: {0}.</value></data>
+  <data name="Read_Error" xml:space="preserve"><value>Couldn't read the row's values.</value></data>
+  <data name="Download_Error" xml:space="preserve"><value>The download failed.</value></data>
+  <data name="Cors_Hint" xml:space="preserve"><value>(If the address is on another site, that site must allow requests from Dynamics 365 (CORS).)</value></data>
+</root>
