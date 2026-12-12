@@ -10,11 +10,11 @@ Shows a web page on a form, such as a map, a report, a dashboard or a page from 
 
 ## What's new compared with the original
 
-| | Original (v0.0.52) | Revamp (v1.0.0) |
+| | Original (v0.0.52) | Revamp (v1.0.1) |
 |---|---|---|
 | Address | Fixed text | Tokens from the row: `{id}`, `{entity}`, `{value}`, `{orgurl}`, `{lcid}`, `{userid}`, or any column, e.g. `https://maps.example.com/?q={address1_city}` |
 | Loading | Blank until the page appears | A spinner; after 10 seconds a hint to open the page in a new tab |
-| Sites that refuse to be framed | Blank box, no explanation | Open in new tab button (with a tooltip saying why it might be needed) |
+| Sites that refuse to be framed | Blank box, no explanation | Open in new tab button; for pages on another site, a note next to it: "Page blank? Some sites don't allow being shown inside other pages." (browsers don't tell a page when a site refuses, so the control can't detect it) |
 | Reload | Reload the whole form | Reload button |
 | New rows | Showed the page with an empty id | "Save the row to show this page." |
 | Safety | Any address, including `javascript:` | Only `https://`, `http://` or `/...` on this site; values are URL-encoded |

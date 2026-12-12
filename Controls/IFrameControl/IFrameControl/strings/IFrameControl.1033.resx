@@ -24,6 +24,7 @@
   <data name="Open_New_Tab" xml:space="preserve"><value>Open in new tab</value></data>
   <data name="Open_Hint" xml:space="preserve"><value>If the page stays blank, the site may not allow being shown inside other pages. Open it in a new tab instead.</value></data>
   <data name="Slow_Hint" xml:space="preserve"><value>Still loading. If it stays blank, use Open in new tab.</value></data>
+  <data name="Blank_Hint" xml:space="preserve"><value>Page blank? Some sites don't allow being shown inside other pages.</value></data>
   <data name="No_Src" xml:space="preserve"><value>No address is set for this control.</value></data>
   <data name="Save_First" xml:space="preserve"><value>Save the row to show this page.</value></data>
   <data name="Bad_Url" xml:space="preserve"><value>The address must start with https:// (or / for a page on this site).</value></data>

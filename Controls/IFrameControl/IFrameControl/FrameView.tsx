@@ -53,6 +53,15 @@ export const FrameView: React.FC<FrameViewProps> = (p) => {
     const [slow, setSlow] = React.useState(false);
     const loaded = loadedKey === frameKey;
     const showFrame = !!p.url && !p.message && !p.waiting;
+    // Browsers report a page that refuses to be framed as loaded, so the control can't tell.
+    // For pages on another site, say so next to Open in new tab once the page has loaded.
+    const otherSite = React.useMemo(() => {
+        try {
+            return new URL(p.url, window.location.href).origin !== window.location.origin;
+        } catch {
+            return false;
+        }
+    }, [p.url]);
 
     React.useEffect(() => {
         setSlow(false);
@@ -72,6 +81,7 @@ export const FrameView: React.FC<FrameViewProps> = (p) => {
                 <div className={styles.bar}>
                     {!loaded && <Spinner size="extra-tiny" label={s("Loading")} labelPosition="after" />}
                     {!loaded && slow && <Caption1 className={styles.hint}>{s("Slow_Hint")}</Caption1>}
+                    {loaded && otherSite && <Caption1 className={styles.hint}>{s("Blank_Hint")}</Caption1>}
                     <span className={styles.grow} />
                     <Button size="small" appearance="subtle" onClick={p.onReload}>
                         {s("Reload")}

@@ -1,6 +1,6 @@
 {
   "name": "pcf-revamp-iframe",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Show a web page on a form, with values from the row in its address, on Fluent UI v9. Revamp of the IFrame control by Alex Shlega.",
   "license": "MIT",
   "private": true,
