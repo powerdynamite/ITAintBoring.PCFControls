@@ -1,50 +1,43 @@
-<?xml version="1.0" encoding="utf-62" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <manifest>
+  <!-- Same namespace, constructor, data set and property names as 0.0.287, so forms using it upgrade in place. -->
+  <control namespace="ItAintBoring.PCFControls" constructor="TreeRelationships" version="1.0.0"
+           display-name-key="Control_Name" description-key="Control_Desc"
+           control-type="virtual">
 
-  <control namespace="ItAintBoring.PCFControls" constructor="TreeRelationships" version="0.0.287" display-name-key="Tree Relationships" description-key="Tree Relationships" control-type="standard">
+    <!-- Placed on a subgrid, as before. The subgrid's rows aren't used: the tree is loaded from the settings below. -->
+    <data-set name="tableGrid" display-name-key="Grid_Name" />
 
-    <!-- property node identifies a specific, configurable piece of data that the control expects from CDS -->
-	<data-set name="tableGrid" display-name-key="Table Grid" />
-	
-	<property name="treeEntityName" display-name-key="Tree Entity Name" description-key="Tree Entity Name" of-type="SingleLine.Text" usage="input" required="false" />
-	<property name="treeEntityAttribute" display-name-key="Tree Entity Lookup Attribute" description-key="Tree Entity Lookup Attribute" of-type="SingleLine.Text" usage="input" required="false" />
-	<property name="nameAttribute" display-name-key="Tree Entity Name Attribute" description-key="Tree Entity Name Attribute" of-type="SingleLine.Text" usage="input" required="false" />
-	<property name="idAttribute" display-name-key="Tree Entity ID Attribute" description-key="Tree Entity ID Attribute" of-type="SingleLine.Text" usage="input" required="false" />
-	<property name="relationshipName" display-name-key="Relationship Name" description-key="Relationship Name" of-type="SingleLine.Text" usage="input" required="false" />
-	<property name="relationshipEntity" display-name-key="Relationship Entity" description-key="Relationship Entity" of-type="SingleLine.Text" usage="input" required="false" />
-	
-	<feature-usage>
-       <uses-feature name="WebAPI" required="true" />
-    </feature-usage>
-	<!--
-	<property name="value" display-name-key="Value" description-key="Value" of-type="Multiple" usage="bound" required="true" />
-	
-    <property name="sampleProperty" display-name-key="Tree Relationships" description-key="Tree Relationships" of-type="SingleLine.Text" usage="bound" required="true" />
-	-->
-    <!-- 
-      Property node's of-type attribute can be of-type-group attribute. 
-      Example:
-      <type-group name="numbers">
-        <type>Whole.None</type>
-        <type>Currency</type>
-        <type>FP</type>
-        <type>Decimal</type>
-      </type-group>
-      <property name="sampleProperty" display-name-key="Property_Display_Key" description-key="Property_Desc_Key" of-type-group="numbers" usage="bound" required="true" />
-    -->
+    <property name="treeEntityName" display-name-key="TreeTable_Name" description-key="TreeTable_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="treeEntityAttribute" display-name-key="Parent_Name" description-key="Parent_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="nameAttribute" display-name-key="NameAttr_Name" description-key="NameAttr_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="idAttribute" display-name-key="IdAttr_Name" description-key="IdAttr_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="relationshipName" display-name-key="RelName_Name" description-key="RelName_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="relationshipEntity" display-name-key="RelEntity_Name" description-key="RelEntity_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+
+    <!-- New in 1.0.0 -->
+    <property name="selectChildren" display-name-key="Cascade_Name" description-key="Cascade_Desc"
+              of-type="Enum" usage="input" required="false" default-value="yes">
+      <value name="yes" display-name-key="Option_Yes">yes</value>
+      <value name="no" display-name-key="Option_No">no</value>
+    </property>
+
     <resources>
-      <code path="index.ts" order="1"/>
-	  <css path="resources/jstree.style.min.css" order="2" />
-	  <css path="resources/pcfsupport.css" order="3" />
-	  <img path="resources/40px.png" />
-	  <img path="resources/32px.png" />
-	  <img path="resources/throbber.gif" />
-	  
-      
-	  <!--
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
       <resx path="strings/TreeRelationships.1033.resx" version="1.0.0" />
-      -->
     </resources>
-	
+
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+      <uses-feature name="Utility" required="true" />
+    </feature-usage>
   </control>
 </manifest>
