@@ -10,7 +10,7 @@ Pick the rows linked to this one through a many-to-many relationship. Type to se
 
 ## What's new compared with the original
 
-| | Original (v0.0.109) | Revamp (v1.0.0) |
+| | Original (v0.0.109) | Revamp (v1.0.1) |
 |---|---|---|
 | Look | jQuery + Select2 with their own styles | Fluent UI v9 search box and tags, the same as modern Power Apps; follows the app's theme |
 | Size | jQuery and Select2 shipped inside the control | Uses the platform's React and Fluent; no third-party scripts |

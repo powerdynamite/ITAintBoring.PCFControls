@@ -1,6 +1,6 @@
 {
   "name": "pcf-revamp-nton-multiselect",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Pick the rows linked through a many-to-many relationship, on Fluent UI v9. Revamp of the N:N Multi Select control by Alex Shlega.",
   "license": "MIT",
   "private": true,

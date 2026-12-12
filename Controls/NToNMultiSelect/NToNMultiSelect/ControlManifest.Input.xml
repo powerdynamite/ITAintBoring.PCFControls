@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
   <!-- Same namespace, constructor and property names as 0.0.109, so forms using it upgrade in place. -->
-  <control namespace="ItAintBoring.PCFControls" constructor="NToNMultiSelect" version="1.0.0"
+  <control namespace="ItAintBoring.PCFControls" constructor="NToNMultiSelect" version="1.0.1"
            display-name-key="Control_Name" description-key="Control_Desc"
            control-type="virtual">
 
