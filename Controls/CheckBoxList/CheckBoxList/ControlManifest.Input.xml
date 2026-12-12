@@ -1,32 +1,38 @@
-<?xml version="1.0" encoding="utf-116" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="ItAintBoring.PCFControls" constructor="CheckBoxList" version="0.0.322" display-name-key="CheckBox List" description-key="CheckBox List" control-type="standard">
-    <!-- property node identifies a specific, configurable piece of data that the control expects from CDS -->
-    <data-set name="tableGrid" display-name-key="Table Grid" >
-	<!--cds-data-set-options="displayIndex:true;displayCommandBar:true;displayViewSelector:false;displayQuickFind:false"-->
-	  </data-set>
-	<property name="optionsMapping" display-name-key="Options Mapping" description-key="Options Mapping" of-type="SingleLine.Text" usage="input" required="true" default-value="True:True;False:False" />
-	
-	
-	<!-- 
-      Property node's of-type attribute can be of-type-group attribute. 
-      Example:
-      <type-group name="numbers">
-        <type>Whole.None</type>
-        <type>Currency</type>
-        <type>FP</type>
-        <type>Decimal</type>
-      </type-group>
-      <property name="sampleProperty" display-name-key="Property_Display_Key" description-key="Property_Desc_Key" of-type-group="numbers" usage="bound" required="true" />
-    -->
+  <!-- Same namespace, constructor, data set and property names as 0.0.322, so subgrids using it upgrade in place. -->
+  <control namespace="ItAintBoring.PCFControls" constructor="CheckBoxList" version="1.0.0"
+           display-name-key="Control_Name" description-key="Control_Desc"
+           control-type="virtual">
+
+    <!-- The view's first column is the row's name; every other column on the view is shown as a switch. -->
+    <data-set name="tableGrid" display-name-key="Grid_Name" />
+
+    <property name="optionsMapping" display-name-key="Mapping_Name" description-key="Mapping_Desc"
+              of-type="SingleLine.Text" usage="input" required="true" default-value="True:True;False:False" />
+
+    <!-- New in 1.0.0 -->
+    <property name="showSearch" display-name-key="Search_Name" description-key="Search_Desc"
+              of-type="Enum" usage="input" required="false" default-value="auto">
+      <value name="auto" display-name-key="Option_Auto">auto</value>
+      <value name="yes" display-name-key="Option_Yes">yes</value>
+      <value name="no" display-name-key="Option_No">no</value>
+    </property>
+    <property name="showSelectAll" display-name-key="SelectAll_Name" description-key="SelectAll_Desc"
+              of-type="Enum" usage="input" required="false" default-value="yes">
+      <value name="yes" display-name-key="Option_Yes">yes</value>
+      <value name="no" display-name-key="Option_No">no</value>
+    </property>
+
     <resources>
-      <code path="index.ts" order="116"/>
-	  <css path="css/CheckBoxList.css" order="116" />
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
       <resx path="strings/CheckBoxList.1033.resx" version="1.0.0" />
-      <!-- UNCOMMENT TO ADD MORE RESOURCES
-      <css path="css/CheckBoxList.css" order="116" />
-      <resx path="strings/CheckBoxList.1033.resx" version="1.0.0" />
-      -->
     </resources>
+
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
   </control>
 </manifest>

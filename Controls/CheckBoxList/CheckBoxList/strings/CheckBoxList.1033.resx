@@ -1,69 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
-<xsd:element name="root" msdata:IsDataSet="true">
-  <xsd:complexType>
-	<xsd:choice maxOccurs="unbounded">
-	  <xsd:element name="metadata">
-		<xsd:complexType>
-		  <xsd:sequence>
-			<xsd:element name="value" type="xsd:string" minOccurs="0" />
-		  </xsd:sequence>
-		  <xsd:attribute name="name" use="required" type="xsd:string" />
-		  <xsd:attribute name="type" type="xsd:string" />
-		  <xsd:attribute name="mimetype" type="xsd:string" />
-		  <xsd:attribute ref="xml:space" />
-		</xsd:complexType>
-	  </xsd:element>
-	  <xsd:element name="assembly">
-		<xsd:complexType>
-		  <xsd:attribute name="alias" type="xsd:string" />
-		  <xsd:attribute name="name" type="xsd:string" />
-		</xsd:complexType>
-	  </xsd:element>
-	  <xsd:element name="data">
-		<xsd:complexType>
-		  <xsd:sequence>
-			<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
-			<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
-		  </xsd:sequence>
-		  <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
-		  <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
-		  <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
-		  <xsd:attribute ref="xml:space" />
-		</xsd:complexType>
-	  </xsd:element>
-	  <xsd:element name="resheader">
-		<xsd:complexType>
-		  <xsd:sequence>
-			<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
-		  </xsd:sequence>
-		  <xsd:attribute name="name" type="xsd:string" use="required" />
-		</xsd:complexType>
-	  </xsd:element>
-	</xsd:choice>
-  </xsd:complexType>
-</xsd:element>
-</xsd:schema>
-<resheader name="resmimetype">
-<value>text/microsoft-resx</value>
-</resheader>
-<resheader name="version">
-<value>2.0</value>
-</resheader>
-<resheader name="reader">
-<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-</resheader>
-<resheader name="writer">
-<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-</resheader>
-<data name="PCF_TSTableGrid_LoadMore_ButtonLabel" xml:space="preserve">
-<value>Load More</value>
-<comment>Label for TSTableGrid's Load More Paging Button</comment>
-</data>
-<data name="PCF_TSTableGrid_No_Record_Found" xml:space="preserve">
-<value>No records found.</value>
-<comment>No records found if no records</comment>
-</data>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Control_Name" xml:space="preserve"><value>CheckBox List</value></data>
+  <data name="Control_Desc" xml:space="preserve"><value>Shows a subgrid's rows with a switch for each Yes/No (or two-value choice) column on the view, saved as soon as it's switched. Revamp of the CheckBox List control by Alex Shlega.</value></data>
+
+  <data name="Grid_Name" xml:space="preserve"><value>Subgrid</value></data>
+  <data name="Mapping_Name" xml:space="preserve"><value>Options mapping</value></data>
+  <data name="Mapping_Desc" xml:space="preserve"><value>Which stored values mean on and off. Yes/No columns: True:True;False:False. A choice column: True:100000000;False:100000001 (the choice values).</value></data>
+  <data name="Search_Name" xml:space="preserve"><value>Show search box</value></data>
+  <data name="Search_Desc" xml:space="preserve"><value>Auto: only when there are more than 10 rows. Yes: always. No: never.</value></data>
+  <data name="SelectAll_Name" xml:space="preserve"><value>Show select all</value></data>
+  <data name="SelectAll_Desc" xml:space="preserve"><value>Yes: each column header has a box that switches every row shown (after search) on or off.</value></data>
+  <data name="Option_Auto" xml:space="preserve"><value>Auto</value></data>
+  <data name="Option_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Option_No" xml:space="preserve"><value>No</value></data>
+
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="No_Name" xml:space="preserve"><value>(no name)</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading...</value></data>
+  <data name="Search" xml:space="preserve"><value>Search rows</value></data>
+  <data name="Select_All" xml:space="preserve"><value>Switch on {0} for every row shown</value></data>
+  <data name="Clear_All" xml:space="preserve"><value>Switch off {0} for every row shown</value></data>
+  <data name="Count" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="On" xml:space="preserve"><value>On</value></data>
+  <data name="Off" xml:space="preserve"><value>Off</value></data>
+  <data name="Updating" xml:space="preserve"><value>Saving {0} of {1}...</value></data>
+  <data name="No_Records" xml:space="preserve"><value>No rows.</value></data>
+  <data name="No_Match" xml:space="preserve"><value>No rows match the search.</value></data>
+  <data name="Load_More" xml:space="preserve"><value>Load more</value></data>
+  <data name="No_Switch_Columns" xml:space="preserve"><value>Add one or more Yes/No columns to the subgrid's view. The first column is the row's name; each column after it becomes a switch.</value></data>
+  <data name="Save_Error_One" xml:space="preserve"><value>The change couldn't be saved and was undone.</value></data>
+  <data name="Save_Error_Many" xml:space="preserve"><value>{0} rows couldn't be saved and were undone.</value></data>
 </root>
